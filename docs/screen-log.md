@@ -476,3 +476,12 @@ TC-08: Only Van-type vehicles shown (3)
 - What was tested: HighestCostTest, ALL PASSED (9 checks in part A; part B on all vehicles in the database)
 - Test cases touched: none yet (groundwork for TC-25)
 - Problems and fixes: none
+
+
+### Slice 9 - Step 4: Highest-cost report (UC-15, TC-25)
+- Commit message: Slice 9 step 4: Add the highest-cost report and run TC-25
+- Screenshots: docs/images/TC-25.png, docs/images/TC-25-sql.png, docs/images/TC-25-top3.png
+- What changed: new HighestCostPane: ranks every vehicle by total operating cost (fuel plus maintenance), highest first, with rank, vehicle, fuel, maintenance, total, share of the fleet total and cost per mile; a Show choice (All vehicles, Top 3, Top 5) and Run Report; the list loads when the report opens; the line under the table names the highest-cost vehicle and the fleet total; new Highest Cost tile on the Reports screen
+- What was tested: TC-25 on the 12-vehicle database; the order and totals match a SQL query run in MySQL Workbench; the totals add up to the fleet total of 47,842.86; Top 3 shows 3 rows and "Showing the top 3 of 12 vehicles"
+- Test cases touched: TC-25 (PASS)
+- Problems and fixes: none

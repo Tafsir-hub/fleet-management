@@ -18,6 +18,7 @@ public class ReportsScreen extends BorderPane {
 	private static final String MPG = "Fuel Efficiency";
 	private static final String DUE = "Maintenance Due";
 	private static final String HEALTH = "Health Score";
+	private static final String HIGH = "Highest Cost";
 
 	private final ToggleGroup group = new ToggleGroup();
 
@@ -36,7 +37,8 @@ public class ReportsScreen extends BorderPane {
 				tile(COST, "Fuel plus maintenance cost per vehicle"),
 				tile(MPG, "Miles per gallon, from trips and fuel"),
 				tile(DUE, "Vehicles that are due for service"),
-				tile(HEALTH, "Good, monitor or maintenance recommended"));
+				tile(HEALTH, "Good, monitor or maintenance recommended"),
+				tile(HIGH, "Vehicles ranked by total cost"));
 		
 
 		group.getToggles().get(0).setSelected(true);
@@ -83,6 +85,9 @@ public class ReportsScreen extends BorderPane {
 			break;
 		case HEALTH:
 			pane = new HealthScorePane();
+			break;
+		case HIGH:
+			pane = new HighestCostPane();
 			break;
 		default:
 			pane = new CostReportPane();
