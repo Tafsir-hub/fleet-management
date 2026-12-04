@@ -370,7 +370,7 @@ TC-08: Only Van-type vehicles shown (3)
 
 **Problems and fixes:** Tableau Public cannot connect to MySQL, so Tableau Desktop Free Edition is used. Top N is built with rank calculations, not the Top N filter. The anomaly baseline uses the previous 8 weeks, so recovery weeks are not flagged.
 
-
+## Reports (slice 8)
 ### Slice 8 - Step 1: Fuel efficiency (MPG) query
 - Commit message: Slice 8 step 1: Add the fuel efficiency query
 - What changed: MpgSummary model and MpgDAO.findMpg(vehicleId, from, to): one row per vehicle with miles (from trips) and gallons (from fuel), summed separately so rows are not double counted; MpgSummary.getMpg() divides miles by gallons and gives no value when no fuel was bought; MpgDAOTest checks miles and gallons against sums added up in plain Java (all vehicles, one vehicle, a date range, an empty range) and prints the fleet MPG
@@ -443,3 +443,19 @@ TC-08: Only Van-type vehicles shown (3)
 - What changed: db/schema.sql drivers table now has first_name and last_name (it still had a single name column, so the file could not be run from scratch because v_fleet_activity already used first_name); db/sample_data.sql replaced with the current version (12 drivers, Monmouth County routes, fictional names); db/dashboard_demo_data.sql added (Sept 7 to Nov 24 demo activity for the dashboards; the Slice 7 step 6 entry listed it but it was missing from the repo); the Tableau temp file ~FMAS_Dashboard__2024.twbr was deleted and ~*.twbr added to .gitignore
 - Test cases touched: none
 - Problems and fixes: found by comparing the repo files with the live database; the files had drifted after the drivers table was changed in Slice 7
+
+
+### Back to FMAS button for the dashboard
+- Commit message: Add a Back to FMAS button for the Tableau dashboard
+- What changed: new tools folder with back_to_fmas.ps1 (finds the window titled FMAS - Fleet Management and Analytics System and brings it to the front, restoring it only if it was minimized), Back_to_FMAS.vbs (runs the script without a console window; Tableau opens this file) and back_to_fmas.png (the button image); the dashboard has an image object with the picture and a target link to Back_to_FMAS.vbs, because Tableau links only accept web addresses and local file paths
+- What was tested: double-clicked Back_to_FMAS.vbs with FMAS behind another window (FMAS came to the front); clicked the Back to FMAS image in Tableau (FMAS came to the front)
+- Test cases touched: none
+- Problems and fixes: a custom link such as fmas:// is not accepted by Tableau, so the button opens a local script file instead
+
+## Health Score (slice 9)
+### Slice 9 - Step 1: Health score rule
+- Commit message: Slice 9 step 1: Add the health score rule and its test
+- What changed: new HealthStatus enum (GOOD, MONITOR, MAINTENANCE RECOMMENDED); new HealthScoreCalculator in the logic layer: it takes the share of the service interval used since the last service (the larger of miles / 5,000 and days / 180); a vehicle that is due under MaintenanceRule is MAINTENANCE RECOMMENDED, from 80% it is MONITOR, below that it is GOOD; a vehicle that was never serviced is MAINTENANCE RECOMMENDED; retired vehicles get no score; the odometer alone does not lower the score; new HealthScoreTest: part A checks the rule with made-up vehicles and a fixed date (3,999 / 4,000 / 4,999 / 5,000 miles, 143 / 144 / 179 / 180 days, never serviced, retired, in repair, high odometer just serviced and overdue), part B scores the real database and checks that the MAINTENANCE vehicles are exactly the Maintenance Due list
+- What was tested: HealthScoreTest, ALL PASSED (15 checks in part A; part B on 12 vehicles: 9 GOOD, 2 MAINTENANCE RECOMMENDED (V-011 and V-012, never serviced), V-010 retired with no score)
+- Test cases touched: none yet (groundwork for TC-23 and TC-24)
+- Problems and fixes: the plan does not say where MONITOR starts, so 80% of the service interval is an assumption to confirm
