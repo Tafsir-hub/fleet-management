@@ -373,3 +373,8 @@
     -fx-font-weight: bold;
     -fx-text-fill: #1E2761;
 }
+
+/* Health score colours (Reports > Health Score) */
+.table-view .table-cell.health-good { -fx-text-fill: #1E7F4F; -fx-font-weight: bold; }
+.table-view .table-cell.health-monitor { -fx-text-fill: #B7791F; -fx-font-weight: bold; }
+.table-view .table-cell.health-maintenance { -fx-text-fill: #C0392B; -fx-font-weight: bold; }

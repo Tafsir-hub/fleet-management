@@ -459,3 +459,12 @@ TC-08: Only Van-type vehicles shown (3)
 - What was tested: HealthScoreTest, ALL PASSED (15 checks in part A; part B on 12 vehicles: 9 GOOD, 2 MAINTENANCE RECOMMENDED (V-011 and V-012, never serviced), V-010 retired with no score)
 - Test cases touched: none yet (groundwork for TC-23 and TC-24)
 - Problems and fixes: the plan does not say where MONITOR starts, so 80% of the service interval is an assumption to confirm
+
+
+### Slice 9 - Step 2: Health score screen, TC-23 and TC-24
+- Commit message: Slice 9 step 2: Add the health score report and run TC-23 and TC-24
+- Evidence: docs/evidence/TC-23.png (Health Score report, all vehicles; also used for TC-24)
+- What changed: new HealthScorePane on the Reports screen (Health Score tile): the list loads when the report opens, worst vehicles first, with a vehicle filter and Run Report; the table shows vehicle, odometer, last service, interval used, miles since the last service and the health rating (GOOD in green, MONITOR in amber, MAINTENANCE RECOMMENDED in red); retired vehicles show No score; a sentence under the table counts the vehicles per rating, or explains the one chosen vehicle; Health Score tile added to ReportsScreen; health colours added to fmas.css; Test_Tracking.xlsx updated with the TC-23 and TC-24 results
+- What was tested: Reports, Health Score, All vehicles: 11 vehicles scored, 9 GOOD, 0 MONITOR, 2 MAINTENANCE RECOMMENDED, the same two vehicles as the Maintenance Due report
+- Test cases touched: TC-23 passed (Ford Escape V-011, odometer 150,000, never serviced: MAINTENANCE RECOMMENDED); TC-24 passed (Mercedes-Benz Metris V-004, odometer 17,232, 749 miles since its last service on 11/16/2026, 15% of the interval used: GOOD)
+- Problems and fixes: none

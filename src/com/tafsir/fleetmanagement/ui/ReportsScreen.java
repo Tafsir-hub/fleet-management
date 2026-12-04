@@ -17,6 +17,7 @@ public class ReportsScreen extends BorderPane {
 	private static final String COST = "Operating Cost";
 	private static final String MPG = "Fuel Efficiency";
 	private static final String DUE = "Maintenance Due";
+	private static final String HEALTH = "Health Score";
 
 	private final ToggleGroup group = new ToggleGroup();
 
@@ -34,7 +35,9 @@ public class ReportsScreen extends BorderPane {
 		HBox tiles = new HBox(16,
 				tile(COST, "Fuel plus maintenance cost per vehicle"),
 				tile(MPG, "Miles per gallon, from trips and fuel"),
-				tile(DUE, "Vehicles that are due for service"));
+				tile(DUE, "Vehicles that are due for service"),
+				tile(HEALTH, "Good, monitor or maintenance recommended"));
+		
 
 		group.getToggles().get(0).setSelected(true);
 		group.selectedToggleProperty().addListener((obs, oldToggle, newToggle) -> {
@@ -77,6 +80,9 @@ public class ReportsScreen extends BorderPane {
 			break;
 		case DUE:
 			pane = new MaintenanceDuePane();
+			break;
+		case HEALTH:
+			pane = new HealthScorePane();
 			break;
 		default:
 			pane = new CostReportPane();
