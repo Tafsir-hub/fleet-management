@@ -378,3 +378,49 @@
 .table-view .table-cell.health-good { -fx-text-fill: #1E7F4F; -fx-font-weight: bold; }
 .table-view .table-cell.health-monitor { -fx-text-fill: #B7791F; -fx-font-weight: bold; }
 .table-view .table-cell.health-maintenance { -fx-text-fill: #C0392B; -fx-font-weight: bold; }
+/* Main Menu: vehicles needing attention */
+.attention-maintenance { -fx-text-fill: #C0392B; -fx-font-weight: bold; }
+.attention-monitor { -fx-text-fill: #B7791F; -fx-font-weight: bold; }
+/* Main Menu */
+.menu-page { -fx-background-color: #F3F5FA; }
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #DBE0E7;
+    -fx-border-radius: 14;
+    -fx-padding: 18 22 18 22;
+}
+
+.tile {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #DBE0E7 #DBE0E7 #DBE0E7 #1E2761;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-radius: 14;
+    -fx-padding: 16 20 14 20;
+}
+.tile-red { -fx-border-color: #DBE0E7 #DBE0E7 #DBE0E7 #C0392B; }
+.tile-green { -fx-border-color: #DBE0E7 #DBE0E7 #DBE0E7 #1E7F4F; }
+.tile-teal { -fx-border-color: #DBE0E7 #DBE0E7 #DBE0E7 #2A9D8F; }
+.tile-value { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1E2761; }
+.tile-red .tile-value { -fx-text-fill: #C0392B; }
+.tile-green .tile-value { -fx-text-fill: #1E7F4F; }
+.tile-teal .tile-value { -fx-text-fill: #2A9D8F; }
+.tile-title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E2761; }
+.tile-sub { -fx-font-size: 12px; -fx-text-fill: #6B7694; }
+
+.donut-number { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1E2761; }
+.legend-name { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1E2761; }
+
+.spend-chart { -fx-background-color: transparent; }
+.spend-chart .chart-plot-background { -fx-background-color: transparent; }
+.spend-chart .default-color0.chart-bar { -fx-bar-fill: #2A9D8F; }
+.spend-chart .default-color1.chart-bar { -fx-bar-fill: #E8A33D; }
+.spend-chart .default-color0.chart-legend-item-symbol { -fx-background-color: #2A9D8F; }
+.spend-chart .default-color1.chart-legend-item-symbol { -fx-background-color: #E8A33D; }
+
+.attention-maintenance { -fx-text-fill: #C0392B; -fx-font-weight: bold; }
+.attention-monitor { -fx-text-fill: #B7791F; -fx-font-weight: bold; }
+
+

@@ -494,3 +494,20 @@ TC-08: Only Van-type vehicles shown (3)
 - Test cases touched: none yet (groundwork for the Main Menu screen)
 - Problems and fixes: none
 
+
+### Slice 9 - Step 6: Numbers for the new Main Menu
+- Commit message: Slice 9 step 6: Add the Main Menu numbers (health, weekly spend, MPG, comparisons) and their test
+- What changed: QuickStats now also gives the greeting (morning, afternoon, evening), the health counts (good, monitor, maintenance, retired), the Monday-to-Sunday weeks for the weekly spend chart, the same days of last month with the percent change, the fleet MPG (all miles divided by all gallons), how full each attention progress bar is, and the top vehicles by cost; new MenuStatsTest: part A checks all of this with made-up data and a fixed date (week edges, month edges such as Mar 31 and January, no previous value, no fuel, greeting hours, bar fill, top costs), part B cross-checks the real database (health groups add up, 8 weeks add up to the whole period, change formula, MPG, top cost order)
+- What was tested: MenuStatsTest, ALL PASSED
+- Test cases touched: none (groundwork for the Main Menu screens)
+- Problems and fixes: none
+
+
+### Slice 9 - Step 7: New Main Menu, top half
+- Commit message: Slice 9 step 7: Rebuild the Main Menu top: greeting, number tiles, fleet health and weekly spend
+- Screenshots: ![Main menu screen](screens/main-menu-top.png)
+- What changed: the Main Menu now has a greeting by time of day with a one-line summary, four number tiles (Active Vehicles, Due for Maintenance, Operating Cost MTD against the same days last month, Fleet MPG for 30 days against the 30 days before), a Fleet Health donut with a legend, and a Weekly Spend chart (8 weeks, fuel and maintenance stacked); new components StatTile, HealthCard and SpendCard; new card and tile styles in fmas.css; quick actions and the needing-attention list keep their simple form until step 8
+- What was tested: Main Menu on the showcase data compared with Reports > Health Score (donut counts), with the weekly lines of MenuStatsTest (bars) and with the MTD and MPG lines of MenuStatsTest (tiles)
+- Test cases touched: none (the Main Menu is not in the test case list)
+- Problems and fixes: none
+
