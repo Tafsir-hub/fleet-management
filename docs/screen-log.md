@@ -485,3 +485,12 @@ TC-08: Only Van-type vehicles shown (3)
 - What was tested: TC-25 on the 12-vehicle database; the order and totals match a SQL query run in MySQL Workbench; the totals add up to the fleet total of 47,842.86; Top 3 shows 3 rows and "Showing the top 3 of 12 vehicles"
 - Test cases touched: TC-25 (PASS)
 - Problems and fixes: none
+
+
+### Slice 9 - Step 5: Main Menu quick stats
+- Commit message: Slice 9 step 5: Add the Main Menu quick stats and their test
+- What changed: new QuickStats in the logic layer: it counts Active vehicles, counts vehicles due for maintenance (same rule as the Maintenance Due report), adds up operating cost from the first of the month to today, and lists the vehicles needing attention (MAINTENANCE RECOMMENDED first, then MONITOR, using the health score); new QuickStatsTest: part A checks the numbers with made-up vehicles and a fixed date (active, due, attention order, never serviced, retired, empty list, month start, cost), part B checks the real database against plain-Java counts and sums
+- What was tested: QuickStatsTest, ALL PASSED (9 checks in part A, 3 in part B)
+- Test cases touched: none yet (groundwork for the Main Menu screen)
+- Problems and fixes: none
+
