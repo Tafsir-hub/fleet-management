@@ -23,8 +23,8 @@ public class HealthCard extends VBox {
 	private static final String MONITOR = "#E8A33D";
 	private static final String DUE = "#C0392B";
 	private static final String EMPTY = "#EDF0F5";
-	private static final double RADIUS = 76;
-	private static final double RING = 26;
+	private static final double RADIUS = 62;
+	private static final double RING = 22;
 
 	private final Group ring = new Group();
 	private final Label centerNumber = new Label("0");
@@ -34,7 +34,7 @@ public class HealthCard extends VBox {
 	public HealthCard() {
 		super(12);
 		getStyleClass().add("card");
-		setMinWidth(430);
+		setMinWidth(390);
 
 		Label title = new Label("FLEET HEALTH");
 		title.getStyleClass().add("section-caption");

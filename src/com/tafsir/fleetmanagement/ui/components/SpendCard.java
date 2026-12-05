@@ -29,6 +29,10 @@ public class SpendCard extends VBox {
 
 		CategoryAxis xAxis = new CategoryAxis();
 		NumberAxis yAxis = new NumberAxis();
+		xAxis.setTickMarkVisible(false);
+		xAxis.setTickLabelRotation(0);
+		yAxis.setTickMarkVisible(false);
+		yAxis.setMinorTickVisible(false);
 		yAxis.setTickLabelFormatter(new StringConverter<Number>() {
 			@Override
 			public String toString(Number n) {
@@ -44,7 +48,7 @@ public class SpendCard extends VBox {
 		chart = new StackedBarChart<>(xAxis, yAxis);
 		chart.getStyleClass().add("spend-chart");
 		chart.setAnimated(false);
-		chart.setCategoryGap(22);
+		chart.setCategoryGap(20);
 		chart.setVerticalGridLinesVisible(false);
 		chart.setLegendSide(Side.TOP);
 		chart.setMinHeight(150);

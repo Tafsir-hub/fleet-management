@@ -511,3 +511,11 @@ TC-08: Only Van-type vehicles shown (3)
 - Test cases touched: none (the Main Menu is not in the test case list)
 - Problems and fixes: none
 
+
+### Slice 9 - Step 8: New Main Menu, bottom half
+- Commit message: Slice 9 step 8: Finish the Main Menu: needs attention bars, highest cost and quick actions cards
+- Screenshots: ![Main menu screen](screens/main-menu-bottom.png)
+- What changed: the Needs Attention card lists up to 5 vehicles (service due in red first, monitor in amber), each with a progress bar of the service interval used, a "+N more" line, or "All vehicles are in good shape" when there are none; the Highest Cost card shows the top 3 vehicles with bars; the Quick Actions are now a card with a 2 by 2 grid of buttons; new components AttentionCard and TopCostCard; progress bar colours in fmas.css
+- What was tested: Main Menu on the showcase data: the attention list matches Reports > Health Score (same vehicles, same order), the Highest Cost card matches the top 3 of Reports > Highest Cost, all four quick action buttons still open their screens
+- Test cases touched: none (the Main Menu is not in the test case list)
+- Problems and fixes: none
