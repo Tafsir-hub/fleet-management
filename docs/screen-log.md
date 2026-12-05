@@ -519,3 +519,5 @@ TC-08: Only Van-type vehicles shown (3)
 - What was tested: Main Menu on the showcase data: the attention list matches Reports > Health Score (same vehicles, same order), the Highest Cost card matches the top 3 of Reports > Highest Cost, all four quick action buttons still open their screens
 - Test cases touched: none (the Main Menu is not in the test case list)
 - Problems and fixes: none
+
+Add-Content -Encoding ascii docs/screen-log.md "`n## Slice 9 step 8: Maximized start and Quick Actions`n- Commit message: Slice 9 step 8: Open FMAS maximized and make Quick Actions open their forms`n- What changed: App opens maximized. Quick Actions open Vehicles with the Add dialog, or Trips/Fuel/Maintenance with the cursor in the form.`n- What was tested: Each of the four buttons from the Main Menu; sidebar highlight; cancelling the Add Vehicle dialog adds nothing.`n- Test cases touched: none changed`n- Problems and fixes: none"

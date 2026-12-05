@@ -16,6 +16,7 @@ import com.tafsir.fleetmanagement.ui.components.PrimaryButton;
 import com.tafsir.fleetmanagement.ui.components.TabSwitch;
 import com.tafsir.fleetmanagement.ui.components.TableColumns;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -203,6 +204,10 @@ private static String displayId(int vehicleId) {
 		} catch (SQLException e) {
 			Dialogs.error("Could not add the vehicle", e.getMessage());
 		}
+	}
+	
+	public void openAddForm() {
+	    Platform.runLater(this::addVehicle);
 	}
 	
 	private void selectVehicle(int vehicleId) {

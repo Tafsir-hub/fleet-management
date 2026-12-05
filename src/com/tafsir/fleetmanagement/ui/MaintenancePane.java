@@ -286,6 +286,10 @@ public class MaintenancePane extends BorderPane {
             messageBar.error("Could not save the maintenance record");
         }
     }
+    
+    public void focusForm() {
+        vehicleBox.requestFocus();
+    }
 
     // Red message plus the cursor on the field that needs fixing
     private void fail(String text, Node field) {

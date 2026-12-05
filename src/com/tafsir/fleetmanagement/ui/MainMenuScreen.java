@@ -13,29 +13,33 @@ import com.tafsir.fleetmanagement.dao.MaintenanceDueDAO;
 import com.tafsir.fleetmanagement.dao.MpgDAO;
 import com.tafsir.fleetmanagement.dao.VehicleDAO;
 import com.tafsir.fleetmanagement.logic.QuickStats;
-import com.tafsir.fleetmanagement.logic.QuickStats.Attention;
 import com.tafsir.fleetmanagement.logic.QuickStats.HealthCounts;
 import com.tafsir.fleetmanagement.model.CostSummary;
-import com.tafsir.fleetmanagement.model.HealthStatus;
 import com.tafsir.fleetmanagement.model.ServiceStatus;
 import com.tafsir.fleetmanagement.model.Vehicle;
+import com.tafsir.fleetmanagement.model.VehicleStatus;
+import com.tafsir.fleetmanagement.ui.components.AttentionCard;
 import com.tafsir.fleetmanagement.ui.components.HealthCard;
 import com.tafsir.fleetmanagement.ui.components.SpendCard;
 import com.tafsir.fleetmanagement.ui.components.StatTile;
+import com.tafsir.fleetmanagement.ui.components.TopCostCard;
 
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
-//>> Main Menu: greeting, four number tiles, fleet health, weekly spend, quick actions and the vehicles needing attention.
-//>> The numbers come from QuickStats; this screen only shows them. They load when the screen opens.
-public class MainMenuScreen extends VBox {
+//>> Main Menu: greeting, four number tiles, fleet health, weekly spend, vehicles needing attention,
+//>> highest cost and quick actions. The numbers come from QuickStats; this screen only shows them.
+//>> They load when the screen opens. The page scrolls when the window is too small for everything.
+public class MainMenuScreen extends ScrollPane {
 
 	private static final String[] QUICK_ACTIONS = {"Add Vehicle", "Log Trip", "Record Fuel", "Maintenance"};
-	private static final int ATTENTION_LIMIT = 5;
 	private static final int WEEKS = 8;
 	private static final String NO_VALUE = "\u2014";
 
@@ -50,16 +54,25 @@ public class MainMenuScreen extends VBox {
 	private final StatTile mpgTile = new StatTile("Fleet MPG (30 days)", "teal");
 	private final HealthCard healthCard = new HealthCard();
 	private final SpendCard spendCard = new SpendCard();
-	private final VBox attentionBox = new VBox(6);
+	private final AttentionCard attentionCard = new AttentionCard();
+	private final TopCostCard topCostCard = new TopCostCard();
 
 	public MainMenuScreen(Consumer<String> onQuickAction) {
-		super(18);
-		getStyleClass().add("menu-page");
-		setPadding(new Insets(24, 28, 20, 28));
+		getStyleClass().add("menu-scroll");
+		setFitToWidth(true);
+		setFitToHeight(true);
+		setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+		setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
+		VBox content = new VBox(12);
+		content.getStyleClass().add("menu-page");
+		content.setPadding(new Insets(12, 24, 12, 24));
+		
+		content.setMinHeight(javafx.scene.layout.Region.USE_COMPUTED_SIZE);
 
 		greeting.getStyleClass().add("menu-welcome");
 		summary.getStyleClass().add("muted");
-		VBox header = new VBox(4, greeting, summary);
+		VBox header = new VBox(2, greeting, summary);
 
 		HBox tiles = new HBox(18, activeTile, dueTile, costTile, mpgTile);
 		for (StatTile tile : new StatTile[] { activeTile, dueTile, costTile, mpgTile }) {
@@ -72,22 +85,18 @@ public class MainMenuScreen extends VBox {
 		HBox middle = new HBox(18, healthCard, spendCard);
 		spendCard.setMaxWidth(Double.MAX_VALUE);
 		HBox.setHgrow(spendCard, Priority.ALWAYS);
+		middle.setMinHeight(200);
 		VBox.setVgrow(middle, Priority.ALWAYS);
 
-		HBox actions = new HBox(16);
-		for (String action : QUICK_ACTIONS) {
-			Button button = new Button("+ " + action);
-			button.getStyleClass().add("quick-action");
-			button.setMaxWidth(Double.MAX_VALUE);
-			button.setMinWidth(0);
-			button.setPrefWidth(100);
-			HBox.setHgrow(button, Priority.ALWAYS);
-			button.setOnAction(e -> onQuickAction.accept(action));
-			actions.getChildren().add(button);
-		}
+		VBox rightColumn = new VBox(12, topCostCard, quickActionsCard(onQuickAction));
+		rightColumn.setMinWidth(420);
+		rightColumn.setPrefWidth(440);
+		attentionCard.setMaxWidth(Double.MAX_VALUE);
+		HBox bottom = new HBox(18, attentionCard, rightColumn);
+		HBox.setHgrow(attentionCard, Priority.ALWAYS);
 
-		getChildren().addAll(header, tiles, middle, caption("QUICK ACTIONS"), actions,
-				caption("VEHICLES NEEDING ATTENTION"), attentionBox);
+		content.getChildren().addAll(header, tiles, middle, bottom);
+		setContent(content);
 
 		loadNumbers();
 	}
@@ -111,7 +120,7 @@ public class MainMenuScreen extends VBox {
 					today.format(DateTimeFormatter.ofPattern("EEEE, MMMM d")), active, all.size(), due));
 
 			// Tiles
-			activeTile.set(String.valueOf(active), (all.size() - active) + " in repair or retired");
+			activeTile.set(String.valueOf(active), countLabel(all));
 			dueTile.set(String.valueOf(due), health.getMonitor() + " more to monitor");
 			dueTile.setAccent(due > 0 ? "red" : "green");
 
@@ -147,7 +156,9 @@ public class MainMenuScreen extends VBox {
 			}
 			spendCard.show(weeks, fuel, maintenance);
 
-			showAttention(quickStats.needingAttention(all, today));
+			// Needs attention and highest cost
+			attentionCard.show(quickStats.needingAttention(all, today), this::vehicleLabel);
+			topCostCard.show(quickStats.topCosts(costDAO.findCosts(null, null, null), 3), this::vehicleLabel);
 		} catch (SQLException e) {
 			e.printStackTrace();
 			summary.setText("Could not load the numbers.");
@@ -155,25 +166,43 @@ public class MainMenuScreen extends VBox {
 		}
 	}
 
-	private void showAttention(List<Attention> list) {
-		attentionBox.getChildren().clear();
-		if (list.isEmpty()) {
-			attentionBox.getChildren().add(muted("All vehicles are in good shape."));
-			return;
-		}
-		for (int i = 0; i < list.size() && i < ATTENTION_LIMIT; i++) {
-			Attention a = list.get(i);
-			String detail = a.getIntervalUsed() == null ? "never serviced"
-					: String.format("%.0f%% of service interval used", a.getIntervalUsed() * 100);
-			Label row = new Label(vehicleLabel(a.getVehicleId()) + " - " + a.getHealth().getLabel() + " (" + detail + ")");
-			row.getStyleClass().add(a.getHealth() == HealthStatus.MAINTENANCE ? "attention-maintenance" : "attention-monitor");
-			attentionBox.getChildren().add(row);
-		}
-		if (list.size() > ATTENTION_LIMIT)
-			attentionBox.getChildren().add(muted("+" + (list.size() - ATTENTION_LIMIT) + " more, see Reports > Health Score"));
-	}
-
 	//---------Helpers---------------
+
+	private VBox quickActionsCard(Consumer<String> onQuickAction) {
+		Label title = new Label("QUICK ACTIONS");
+		title.getStyleClass().add("section-caption");
+
+		GridPane grid = new GridPane();
+		grid.setHgap(12);
+		grid.setVgap(10);
+		ColumnConstraints half = new ColumnConstraints();
+		half.setPercentWidth(50);
+		grid.getColumnConstraints().addAll(half, half);
+		for (int i = 0; i < QUICK_ACTIONS.length; i++) {
+			String action = QUICK_ACTIONS[i];
+			Button button = new Button("+ " + action);
+			button.getStyleClass().add("quick-action");
+			button.setMaxWidth(Double.MAX_VALUE);
+			button.setOnAction(e -> onQuickAction.accept(action));
+			grid.add(button, i % 2, i / 2);
+		}
+
+		VBox card = new VBox(12, title, grid);
+		card.getStyleClass().add("card");
+		return card;
+	}
+	
+	private String countLabel(List<ServiceStatus> all) {
+		int repair = 0, retired = 0;
+		for (ServiceStatus s : all) {
+			if (s.getStatus() == VehicleStatus.IN_REPAIR) repair++;
+			else if (s.getStatus() == VehicleStatus.RETIRED) retired++;
+		}
+		if (repair == 0 && retired == 0) return "All vehicles in service";
+		if (retired == 0) return repair + " in repair";
+		if (repair == 0) return retired + " retired";
+		return repair + " in repair \u00B7 " + retired + " retired";
+	}
 
 	private String vehicleLabel(int vehicleId) {
 		for (Vehicle v : vehicles) {
@@ -181,17 +210,5 @@ public class MainMenuScreen extends VBox {
 				return v.getMakeModel() + " (" + String.format("V-%03d", vehicleId) + ")";
 		}
 		return String.format("V-%03d", vehicleId);
-	}
-
-	private Label caption(String text) {
-		Label label = new Label(text);
-		label.getStyleClass().add("section-caption");
-		return label;
-	}
-
-	private Label muted(String text) {
-		Label label = new Label(text);
-		label.getStyleClass().add("muted");
-		return label;
 	}
 }

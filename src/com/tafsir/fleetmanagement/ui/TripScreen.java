@@ -16,6 +16,7 @@ import com.tafsir.fleetmanagement.model.Vehicle;
 import com.tafsir.fleetmanagement.model.VehicleStatus;
 import com.tafsir.fleetmanagement.ui.components.DateField;
 
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -302,6 +303,10 @@ public class TripScreen extends BorderPane {
             e.printStackTrace();
             message.error("Could not save the trip");
         }
+    }
+    
+    public void focusForm() {
+        Platform.runLater(vehicleBox::requestFocus);
     }
 
     // Red message plus the cursor on the field that needs fixing

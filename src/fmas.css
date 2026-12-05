@@ -262,7 +262,7 @@
 /* ---------- main menu ---------- */
 .menu-welcome {
     -fx-font-family: "Cambria";
-    -fx-font-size: 22px;
+    -fx-font-size: 20px;
     -fx-font-weight: bold;
     -fx-text-fill: #1E2761;
 }
@@ -305,9 +305,9 @@
     -fx-border-radius: 10;
     -fx-text-fill: #1E2761;
     -fx-font-family: "Cambria";
-    -fx-font-size: 15px;
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-padding: 14 10 14 10;
+    -fx-padding: 9 8 9 8;
     -fx-cursor: hand;
 }
 
@@ -389,7 +389,7 @@
     -fx-background-radius: 14;
     -fx-border-color: #DBE0E7;
     -fx-border-radius: 14;
-    -fx-padding: 18 22 18 22;
+    -fx-padding: 12 28 12 18;
 }
 
 .tile {
@@ -398,12 +398,12 @@
     -fx-border-color: #DBE0E7 #DBE0E7 #DBE0E7 #1E2761;
     -fx-border-width: 1 1 1 5;
     -fx-border-radius: 14;
-    -fx-padding: 16 20 14 20;
+    -fx-padding: 10 16 8 16;
 }
 .tile-red { -fx-border-color: #DBE0E7 #DBE0E7 #DBE0E7 #C0392B; }
 .tile-green { -fx-border-color: #DBE0E7 #DBE0E7 #DBE0E7 #1E7F4F; }
 .tile-teal { -fx-border-color: #DBE0E7 #DBE0E7 #DBE0E7 #2A9D8F; }
-.tile-value { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1E2761; }
+.tile-value { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1E2761; }
 .tile-red .tile-value { -fx-text-fill: #C0392B; }
 .tile-green .tile-value { -fx-text-fill: #1E7F4F; }
 .tile-teal .tile-value { -fx-text-fill: #2A9D8F; }

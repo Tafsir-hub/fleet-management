@@ -26,6 +26,7 @@ public class MainApp extends Application {
         scene.getStylesheets().add(getClass().getResource("/fmas.css").toExternalForm());
         stage.setTitle("FMAS - Fleet Management & Analytics System");
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
         
     }
@@ -34,8 +35,10 @@ public class MainApp extends Application {
         show("FMAS \u2014 Main Menu", "Main Menu", new MainMenuScreen(this::quickAction));   //>> "Main Menu" highlighted in the sidebar
     }
 
-    private void showVehicles() {
-        show("FMAS \u2014 Vehicle Management", "Vehicles", new VehicleScreen(this::syncSidebar));
+    private VehicleScreen showVehicles() {
+        VehicleScreen screen = new VehicleScreen(this::syncSidebar);
+        show("FMAS \u2014 Vehicle Management", "Vehicles", screen);
+        return screen;
     }
     
     private void showDrivers() {
@@ -44,18 +47,23 @@ public class MainApp extends Application {
     	show("FMAS \u2014 Vehicle Management", "Drivers", screen);
     }
     
-    private void showTrips() {
-    	show("FMAS — Trip Logging", "Trips", new TripScreen());
+    private TripScreen showTrips() {
+        TripScreen screen = new TripScreen();
+        show("FMAS — Trip Logging", "Trips", screen);
+        return screen;
     }
     
-    private void showFuel() {
-        show("FMAS — Fuel & Maintenance", "Fuel", new FuelScreen(this::syncSidebar));
+    private FuelScreen showFuel() {
+        FuelScreen screen = new FuelScreen(this::syncSidebar);
+        show("FMAS — Fuel & Maintenance", "Fuel", screen);
+        return screen;
     }
     
-    private void showMaintenance() {
+    private FuelScreen showMaintenance() {
         FuelScreen screen = new FuelScreen(this::syncSidebar);
         screen.showMaintenanceTab();
         show("FMAS \u2014 Fuel & Maintenance", "Maintenance", screen);
+        return screen;
     }
     
     private void showReports() {
@@ -114,10 +122,21 @@ public class MainApp extends Application {
     }
 
     private void quickAction(String action) {
-        if ("Add Vehicle".equals(action)) {
-            showVehicles();   //>> opens the Vehicles screen, where + Add Vehicle is one click away
-        } else {
-            Dialogs.info("Coming later", action + " is built in a later slice.");
+        switch (action) {
+            case "Add Vehicle":
+                showVehicles().openAddForm();   //>> opens the Vehicles screen and the Add Vehicle dialog
+                break;
+            case "Log Trip":
+                showTrips().focusForm();        //>> the form is on the screen: cursor goes to Vehicle
+                break;
+            case "Record Fuel":
+                showFuel().focusForm();
+                break;
+            case "Maintenance":
+                showMaintenance().focusForm();
+                break;
+            default:
+                Dialogs.info("Coming later", action + " is built in a later slice.");
         }
     }
 

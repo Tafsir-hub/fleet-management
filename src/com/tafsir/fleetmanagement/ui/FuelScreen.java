@@ -18,6 +18,7 @@ import com.tafsir.fleetmanagement.ui.components.DateField;
 import com.tafsir.fleetmanagement.ui.components.TabSwitch;
 import com.tafsir.fleetmanagement.ui.components.TableColumns;
 
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -260,6 +261,13 @@ public class FuelScreen extends BorderPane {
     		e.printStackTrace();
     		messageBar.error("Could not save the fuel entry");
     	}
+    }
+    
+    public void focusForm() {
+        Platform.runLater(() -> {
+            if (getCenter() == maintenancePane) maintenancePane.focusForm();
+            else vehicleBox.requestFocus();
+        });
     }
     
     // Red message plus the cursor on the field that needs fixing
